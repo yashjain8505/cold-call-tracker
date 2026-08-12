@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Call Tracker</title>
+<meta name="description" content="Track cold call outcomes — not picked up, interested, follow up, busy / in a meeting — with call history, follow-up reminders and CSV import/export.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📞</text></svg>">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">📞</div>
+      <div>
+        <h1>Cold Call Tracker</h1>
+        <p id="storageNote">Saved in this browser</p>
+      </div>
+    </div>
+    <button class="btn" id="btnCallMode">▶ Call mode</button>
+    <button class="btn" id="btnAdd">+ Lead</button>
+    <button class="btn" id="btnImport">Import CSV</button>
+    <button class="btn" id="btnExport">Export CSV</button>
+    <button class="btn btn-icon btn-ghost" id="btnMenu" title="More">⋯</button>
+    <button class="btn btn-icon btn-ghost" id="btnTheme" title="Toggle theme">◐</button>
+  </header>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Search name, company, phone, notes…" autocomplete="off">
+    </div>
+    <select class="control" id="filterOwner"><option value="">All reps</option></select>
+    <select class="control" id="filterDue">
+      <option value="">Any follow-up</option>
+      <option value="overdue">Overdue</option>
+      <option value="today">Due today</option>
+      <option value="week">Due this week</option>
+      <option value="none">No follow-up set</option>
+    </select>
+    <select class="control" id="sortBy">
+      <option value="updated">Sort: Recently updated</option>
+      <option value="followUp">Sort: Follow-up date</option>
+      <option value="name">Sort: Name</option>
+      <option value="company">Sort: Company</option>
+      <option value="attempts">Sort: Attempts</option>
+      <option value="lastCall">Sort: Last call</option>
+    </select>
+    <button class="btn btn-sm btn-ghost" id="btnClearFilters">Clear</button>
+  </div>
+
+  <div class="toolbar" style="padding:8px 10px">
+    <div class="chips" id="outcomeChips"></div>
+  </div>
+
+  <div class="table-wrap">
+    <table id="leadTable">
+      <thead>
+        <tr>
+          <th class="sortable" data-sort="name">Lead</th>
+          <th>Phone</th>
+          <th>Outcome</th>
+          <th class="right sortable" data-sort="attempts">Calls</th>
+          <th class="sortable" data-sort="lastCall">Last call</th>
+          <th class="sortable" data-sort="followUp">Next follow-up</th>
+          <th>Latest note</th>
+          <th class="right">Quick tag</th>
+        </tr>
+      </thead>
+      <tbody id="leadBody"></tbody>
+    </table>
+    <div class="empty" id="emptyState" hidden>
+      <h3>No leads yet</h3>
+      <p>Import your call list from CSV, or add a lead manually to get started.</p>
+      <button class="btn btn-primary" id="btnEmptyImport">Import CSV</button>
+      <button class="btn" id="btnEmptySample">Load sample data</button>
+    </div>
+  </div>
+
+  <p class="footer">
+    <kbd>/</kbd> search · <kbd>C</kbd> call mode · <kbd>N</kbd> new lead · <kbd>1–9</kbd> tag outcome in call mode · data stays in your browser
+  </p>
+</div>
+
+<input type="file" id="fileInput" accept=".csv,text/csv" hidden>
+<input type="file" id="jsonInput" accept=".json,application/json" hidden>
+<div id="layer"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
